@@ -339,8 +339,10 @@ void search_file(const char *file_full_path) {
         goto cleanup;
     }
 
-    if (!opts.literal && f_len > INT_MAX) {
-        log_err("Skipping %s: pcre_exec() can't handle files larger than %i bytes.", file_full_path, INT_MAX);
+    /* This is effectively unlimited for any modern target, but we might have 32-bit targets with large files. */
+    /* TODO: Reevaluate the cases here to see if the cast to unsigned is safe. */
+    if (!opts.literal && (PCRE2_SIZE)f_len > (~(PCRE2_SIZE)0) - 1) {
+        log_err("Skipping %s: pcre2_match() can't handle files larger than %lu bytes.", file_full_path, (~(PCRE2_SIZE)0) - 1);
         goto cleanup;
     }
 
