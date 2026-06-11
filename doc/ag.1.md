@@ -254,8 +254,7 @@ to search all, including hidden files.
 
 ## ABOUT
 
-ag was originally created by Geoff Greer. More information (and the latest
-release) can be found at http://geoff.greer.fm/ag
+ag was originally created by Geoff Greer.
 
 ## SEE ALSO
 

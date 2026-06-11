@@ -1,9 +1,9 @@
 AC_INIT(
     [the_silver_searcher],
-    [2.2.0],
-    [https://github.com/ggreer/the_silver_searcher/issues],
+    [3.0.0],
+    [https://github.com/silver-searcher/silver-searcher-ng/issues],
     [the_silver_searcher],
-    [https://github.com/ggreer/the_silver_searcher])
+    [https://github.com/silver-searcher/silver-searcher-ng])
 
 AM_INIT_AUTOMAKE([no-define foreign subdir-objects])
 

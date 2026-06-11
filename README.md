@@ -2,13 +2,7 @@
 
 A code searching tool similar to `ack`, with a focus on speed.
 
-[![Build Status](https://travis-ci.org/ggreer/the_silver_searcher.svg?branch=master)](https://travis-ci.org/ggreer/the_silver_searcher)
-
-[![Floobits Status](https://floobits.com/ggreer/ag.svg)](https://floobits.com/ggreer/ag/redirect)
-
 [![#ag on Freenode](https://img.shields.io/badge/Freenode-%23ag-brightgreen.svg)](https://webchat.freenode.net/?channels=ag)
-
-Do you know C? Want to improve ag? [I invite you to pair with me](http://geoff.greer.fm/2014/10/13/help-me-get-to-ag-10/).
 
 
 ## What's so great about Ag?
@@ -153,7 +147,7 @@ or
 
             zypper source-install --build-deps-only the_silver_searcher
 
-    * Windows: It's complicated. See [this wiki page](https://github.com/ggreer/the_silver_searcher/wiki/Windows).
+    * Windows: It's complicated. See [this wiki page](https://github.com/silver-searcher/silver-searcher-ng/wiki/Windows).
 2. Run the build script (which just runs aclocal, automake, etc):
 
         ./build.sh
@@ -167,8 +161,6 @@ or
 
 
 ### Building a release tarball
-
-GPG-signed releases are available [here](http://geoff.greer.fm/ag).
 
 Building release tarballs requires the same dependencies, except for automake and pkg-config. Once you've installed the dependencies, just run:
 
@@ -202,7 +194,7 @@ You can use [ag.el][] as an Emacs front-end to Ag. See also: [helm-ag].
 
 ### TextMate
 
-TextMate users can use Ag with [my fork](https://github.com/ggreer/AckMate) of the popular AckMate plugin, which lets you use both Ack and Ag for searching. If you already have AckMate you just want to replace Ack with Ag, move or delete `"~/Library/Application Support/TextMate/PlugIns/AckMate.tmplugin/Contents/Resources/ackmate_ack"` and run `ln -s /usr/local/bin/ag "~/Library/Application Support/TextMate/PlugIns/AckMate.tmplugin/Contents/Resources/ackmate_ack"`
+TextMate users can use Ag with [ggreer's fork](https://github.com/ggreer/AckMate) of the popular AckMate plugin, which lets you use both Ack and Ag for searching. If you already have AckMate you just want to replace Ack with Ag, move or delete `"~/Library/Application Support/TextMate/PlugIns/AckMate.tmplugin/Contents/Resources/ackmate_ack"` and run `ln -s /usr/local/bin/ag "~/Library/Application Support/TextMate/PlugIns/AckMate.tmplugin/Contents/Resources/ackmate_ack"`
 
 ## Other stuff you might like
 
