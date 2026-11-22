@@ -308,6 +308,7 @@ void print_file_matches(const char *path, const char *buf, const size_t buf_len,
 
             if (opts.search_stream) {
                 print_context.last_printed_match = 0;
+                print_context.printing_a_match = FALSE;
                 break;
             }
 
