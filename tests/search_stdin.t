@@ -17,3 +17,9 @@ Bound matching state against the matched end of line:
   .t
   .spec
   .in
+
+Stdin searches each input line independently:
+
+  $ printf 'what\never\n' > multiline.txt
+  $ ag --multiline 'at\nev' < multiline.txt
+  [1]
