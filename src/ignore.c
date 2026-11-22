@@ -69,10 +69,6 @@ ignores *init_ignore(ignores *parent, const char *dirname, const size_t dirname_
     if (parent && parent->abs_path_len > 0) {
         ag_asprintf(&(ig->abs_path), "%s/%s", parent->abs_path, dirname);
         ig->abs_path_len = parent->abs_path_len + 1 + dirname_len;
-    } else if (dirname_len == 1 && dirname[0] == '.') {
-        ig->abs_path = ag_malloc(sizeof(char));
-        ig->abs_path[0] = '\0';
-        ig->abs_path_len = 0;
     } else {
         ag_asprintf(&(ig->abs_path), "%s", dirname);
         ig->abs_path_len = dirname_len;
@@ -206,9 +202,8 @@ static int ackmate_dir_match(const char *dir_name) {
 }
 
 /* This is the hottest code in Ag. 10-15% of all execution time is spent here */
-static int path_ignore_search(const ignores *ig, const char *path, const char *filename) {
+static int path_ignore_search(const ignores *ig, const char *path, const char *path_start, const char *filename) {
     char *temp;
-    int temp_start_pos;
     size_t i;
     int match_pos;
 
@@ -218,10 +213,10 @@ static int path_ignore_search(const ignores *ig, const char *path, const char *f
         return 1;
     }
 
-    ag_asprintf(&temp, "%s/%s", path[0] == '.' ? path + 1 : path, filename);
-    //ig->abs_path has its leading slash stripped, so we have to strip the leading slash
-    //of temp as well
-    temp_start_pos = (temp[0] == '/') ? 1 : 0;
+    ag_asprintf(&temp, "%s/%s", path, filename);
+    /* path_start points within path, so the same offset applies to temp. */
+    const char *filter_path = temp + (path_start - path) + (path_start[0] == '.');
+    size_t temp_start_pos = ig == root_ignores ? filter_path - temp + (filter_path[0] == '/') : 0;
 
     if (strncmp(temp + temp_start_pos, ig->abs_path, ig->abs_path_len) == 0) {
         char *slash_filename = temp + temp_start_pos + ig->abs_path_len;
@@ -283,7 +278,7 @@ static int path_ignore_search(const ignores *ig, const char *path, const char *f
         log_debug("pattern %s doesn't match file %s", ig->regexes[i], filename);
     }
 
-    int rv = ackmate_dir_match(temp);
+    int rv = ackmate_dir_match(filter_path);
     free(temp);
     return rv;
 }
@@ -355,7 +350,7 @@ int filename_filter(const char *path, const struct dirent *dir, void *baton) {
             }
         }
 
-        if (path_ignore_search(ig, path_start, filename)) {
+        if (path_ignore_search(ig, path, path_start, filename)) {
             return 0;
         }
 
@@ -368,7 +363,7 @@ int filename_filter(const char *path, const struct dirent *dir, void *baton) {
             if (filename[filename_len - 1] != '/') {
                 char *temp;
                 ag_asprintf(&temp, "%s/", filename);
-                int rv = path_ignore_search(ig, path_start, temp);
+                int rv = path_ignore_search(ig, path, path_start, temp);
                 free(temp);
                 if (rv) {
                     return 0;

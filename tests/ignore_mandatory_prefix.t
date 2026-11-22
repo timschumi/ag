@@ -2,7 +2,8 @@
   $ mkdir -p project/project
   $ printf 'hello world\n' > project/test.txt
   $ printf 'hello inner world\n' > project/project/test.txt
-  $ printf 'project\n' > project/.gitignore
+  $ printf 'hello ignored world\n' > project/ignored.txt
+  $ printf 'project\n/ignored.*\n' > project/.gitignore
 
 Ensure that a pattern in a subdirectory only affects that subdirectory:
 
@@ -15,6 +16,10 @@ Ensure that our target path handling does not affect scope tracking:
   project/test.txt:1:hello world
   $ ag 'hello' project
   project/test.txt:1:hello world
+  $ ag 'hello' ./project
+  project/test.txt:1:hello world
+  $ ag 'hello' "$(pwd)"
+  /.*/project/test.txt:1:hello world (re)
 
 Ensure that directly targeting ignored files searches them still:
   $ ag 'hello' project/project
