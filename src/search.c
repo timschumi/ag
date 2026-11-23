@@ -240,6 +240,7 @@ ssize_t search_stream(FILE *stream, const char *path) {
     ssize_t matches_count = 0;
     ssize_t line_len = 0;
     size_t line_cap = 0;
+    int limit_reached = FALSE;
     size_t i;
 
     print_init_context();
@@ -253,6 +254,13 @@ ssize_t search_stream(FILE *stream, const char *path) {
                 matches_count = 0;
             }
             matches_count += result;
+
+            // Input streams are treated as a single file, so let's just mess with the limit here.
+            // TODO: Factor this better so that we have less hacks.
+            if (opts.max_matches_per_file > 0) {
+                opts.max_matches_per_file -= result;
+                limit_reached = (opts.max_matches_per_file <= 0);
+            }
         } else if (matches_count <= 0 && result == -1) {
             matches_count = -1;
         }
@@ -260,6 +268,9 @@ ssize_t search_stream(FILE *stream, const char *path) {
             line_len--;
         }
         print_trailing_context(path, line, line_len);
+
+        if (limit_reached)
+            break;
     }
 
     free(line);
